@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Valor por Hora | Freelance Tool</title>
+    <meta name="description" content="Calcula cuánto debes cobrar por hora basándote en tus gastos mensuales, ahorros y horas facturables.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Valor por Hora</h1>
+            <p>Define tu tarifa ideal basándote en tu estilo de vida y objetivos financieros.</p>
+        </header>
+
+        <main class="input-section">
+            <section class="card">
+                <h2 class="mb-2">1. Gastos Mensuales</h2>
+                
+                <div class="form-group">
+                    <label for="personal-expenses">Gastos Personales (Vivienda, Comida, etc.)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">$</span>
+                        <input type="number" id="personal-expenses" class="with-prefix" value="1500" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="business-expenses">Gastos de Negocio (Suscripciones, Equipos, Impuestos)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">$</span>
+                        <input type="number" id="business-expenses" class="with-prefix" value="500" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="desired-savings">Ahorro Deseado y Ganancia Extra</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">$</span>
+                        <input type="number" id="desired-savings" class="with-prefix" value="1000" min="0">
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="mb-2">2. Capacidad de Trabajo</h2>
+                
+                <div class="form-group">
+                    <label for="work-days">Días de trabajo por semana</label>
+                    <input type="range" id="work-days" min="1" max="7" value="5">
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span id="work-days-val">5 días</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="work-hours">Horas de trabajo por día</label>
+                    <input type="range" id="work-hours" min="1" max="16" value="8">
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span id="work-hours-val">8 horas</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="billable-percent">Eficiencia Facturable (%) 
+                        <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: none;">(Tiempo real cobrable vs administrativo)</span>
+                    </label>
+                    <input type="range" id="billable-percent" min="10" max="100" value="70">
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span id="billable-percent-val">70%</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <div class="card results-card animate-float">
+                <span class="result-label">Tu Tarifa Sugerida</span>
+                <div class="result-value" id="hourly-rate">$0.00</div>
+                <span class="result-unit">por hora</span>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-title">Ingreso Necesario</div>
+                        <div class="stat-val" id="total-revenue">$0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-title">Horas Facturables</div>
+                        <div class="stat-val" id="total-billable-hours">0h</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-title">Meta de Ahorro</div>
+                        <div class="stat-val" id="saving-stat">$0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-title">Gastos Totales</div>
+                        <div class="stat-val" id="expenses-stat">$0</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
